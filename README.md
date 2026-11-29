@@ -1,5 +1,15 @@
 # ereolen.koplugin
 
+> [!IMPORTANT]
+> **eReolen stopped lending on 17 November 2026, and the Danish libraries' e-books moved to Biblo.
+> Borrowing with this plugin no longer works. Its successor is
+> [dk-library-reader](https://github.com/xdHampus/dk-library-reader): Biblo in KOReader on Kobo and
+> Kindle, and a native Kindle app.**
+>
+> På dansk: eReolen lukkede for udlån 17. november 2026, og bibliotekernes e-bøger er flyttet til
+> Biblo. Pluginnet her kan ikke længere låne. Brug i stedet
+> [dk-library-reader](https://github.com/xdHampus/dk-library-reader).
+
 Borrow and read books from [eReolen](https://ereolen.dk) — the Danish public
 libraries' e-book service — without leaving KOReader.
 
