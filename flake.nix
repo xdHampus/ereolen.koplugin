@@ -22,6 +22,15 @@
         koboDrv = pkgs.callPackage ./kobo.nix {
           ereolenWrapperKobo = ereolenWrapper-flake.packages.${system}.kobo;
         };
+
+        # Likewise for soft-float Kindles. Upstream has no Kindle build, so
+        # ./kindle cross-compiles the wrapper from the pinned source itself.
+        kindleDrv = pkgs.callPackage ./kindle.nix {
+          ereolenWrapperKindle = pkgs.callPackage ./kindle {
+            luabridge = ereolenWrapper-flake.packages.${system}.libluabridge;
+            src = ereolenWrapper-flake;
+          };
+        };
       in {
         devShells.default = pkgs.mkShell rec {
           name = "ereolen.koplugin";
@@ -36,6 +45,7 @@
           ereolen-koplugin = ereolen-kopluginDrv;
         } // lib.optionalAttrs (system == "x86_64-linux") {
           kobo = koboDrv;
+          kindle = kindleDrv;
         };
       });
 }

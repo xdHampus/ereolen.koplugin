@@ -36,8 +36,8 @@ greyscale e-reader the covers are, of course, grey.</sub>
   plugin that registers a provider for `.acsm` will do. Audiobooks are a direct
   download and need nothing extra.
 
-The Kobo build targets KOReader 2026.03; the screenshots above are 2026.07 on
-the desktop.
+The Kobo build targets KOReader 2026.03 and the Kindle build 2026.07.1; the
+screenshots above are 2026.07 on the desktop.
 
 ## Install
 
@@ -50,6 +50,19 @@ will run it.
 nix build .#kobo
 scp -r result/ereolen.koplugin kobo:/mnt/onboard/.adds/koreader/plugins/
 ```
+
+**Kindle** (jailbroken, running KOReader's `kindlepw2` build)
+
+```sh
+nix build .#kindle
+cp -rL result/ereolen.koplugin /path/to/Kindle/koreader/plugins/
+```
+
+Over USB the Kindle mounts with `koreader/` at the top level; on the device
+itself that is `/mnt/us/koreader/plugins/`. This is the soft-float build for
+the Paperwhite 2 and later on firmware older than 5.16.3. On 5.16.3 and newer,
+KOReader runs the hard-float `kindlehf` build, which this module will not
+load into.
 
 **Desktop**
 
